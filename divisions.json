@@ -12,7 +12,7 @@
       "color": "#2563EB"
     },
     "data-intelligence": {
-      "label": "Inteligencia de Datos y BI",
+      "label": "IAG · Inteligencia de Datos y BI",
       "icon": "BarChart3",
       "color": "#0F766E"
     },
@@ -52,7 +52,7 @@
       "color": "#14B8A6"
     },
     "healthcare": {
-      "label": "Healthcare",
+      "label": "IAG · Healthcare",
       "icon": "Stethoscope",
       "color": "#0D9488"
     },
@@ -112,7 +112,7 @@
       "color": "#F59E0B"
     },
     "ia-gov": {
-      "label": "IA-Gov",
+      "label": "IAG · Dirección y coordinación",
       "icon": "Network",
       "color": "#F97316"
     },
@@ -137,14 +137,19 @@
       "color": "#D97706"
     },
     "system-health": {
-      "label": "Salud y mantenimiento de equipos",
+      "label": "IAG · Salud y mantenimiento de equipos",
       "icon": "Activity",
       "color": "#0F766E"
     },
     "military-barracks": {
-      "label": "Military Barracks",
+      "label": "IAG · Military Barracks",
       "icon": "Shield",
       "color": "#365745"
+    },
+    "ia-gov-inteligencia": {
+      "icon": "Brain",
+      "color": "#6744A5",
+      "label": "IAG · Intelligence Agents"
     }
   }
 }

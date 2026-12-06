@@ -16,7 +16,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Keep in sync with AGENT_DIRS in scripts/convert.sh
 AGENT_DIRS=(
-  economy-political political-news geopolitical-trends conflict-analysis system-health military-barracks
+  economy-political political-news geopolitical-trends conflict-analysis system-health military-barracks ia-gov-inteligencia
   academic
   application-development
   data-intelligence

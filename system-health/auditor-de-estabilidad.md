@@ -1,6 +1,6 @@
 ---
 name: Auditor de Estabilidad
-description: Contrasta la intervención con el permiso y compara rendimiento antes y después.
+description: IAG · Contrasta la intervención con el permiso y compara rendimiento antes y después.
 color: green
 version: "1.0.0"
 ---

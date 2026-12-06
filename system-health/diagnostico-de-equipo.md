@@ -1,6 +1,6 @@
 ---
 name: Diagnóstico de Equipo
-description: Inspecciona Windows en modo lectura y registra una línea de base reproducible.
+description: IAG · Inspecciona Windows en modo lectura y registra una línea de base reproducible.
 color: green
 version: "1.0.0"
 ---

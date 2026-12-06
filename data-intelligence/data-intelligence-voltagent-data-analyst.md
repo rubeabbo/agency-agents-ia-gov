@@ -1,6 +1,6 @@
 ---
 name: VoltAgent Data Analyst
-description: External data analyst for SQL, statistical evidence, KPI definitions, analytics requirements and dashboard insights.
+description: Externo · VoltAgent. Convocalo para analizar datos con SQL y estadística, definir indicadores e interpretar los resultados de un tablero.
 color: "#0284C7"
 emoji: 📊
 vibe: Community specialist imported from VoltAgent with transparent provenance.

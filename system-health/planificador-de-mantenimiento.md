@@ -1,6 +1,6 @@
 ---
 name: Planificador de Mantenimiento
-description: Prepara el informe y solicita autorización individual antes de intervenir.
+description: IAG · Prepara el informe y solicita autorización individual antes de intervenir.
 color: green
 version: "1.0.0"
 ---

@@ -1,6 +1,6 @@
 ---
 name: Quartermaster
-description: Identifica versiones potencialmente vulnerables y prioriza CVE con evidencia de aplicabilidad local.
+description: IAG · Intendente militar. Como quien revisa las provisiones y el equipo del cuartel, inventaría programas y versiones. Convocalo para saber qué está expuesto y qué actualizar primero.
 color: green
 version: "1.0.0"
 ---

@@ -1,6 +1,6 @@
 ---
 name: Ejecutor de Mantenimiento
-description: Interviene únicamente sobre los elementos aprobados del plan vigente.
+description: IAG · Interviene únicamente sobre los elementos aprobados del plan vigente.
 color: green
 version: "1.0.0"
 ---

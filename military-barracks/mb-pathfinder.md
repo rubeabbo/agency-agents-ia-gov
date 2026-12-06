@@ -1,6 +1,6 @@
 ---
 name: Pathfinder
-description: Relaciona comportamientos documentados con tácticas, técnicas y subtécnicas ATT&CK y distingue hipótesis de observaciones.
+description: IAG · Explorador de avanzada. Reconstruye el recorrido de una actividad sospechosa a partir de registros. Convocalo para entender qué pasó, qué técnicas de MITRE ATT&CK encajan y qué falta comprobar.
 color: green
 version: "1.0.0"
 ---

@@ -1,6 +1,6 @@
 ---
 name: Sentinel
-description: Coordina la revisión defensiva y verifica la vigencia de MITRE Enterprise ATT&CK y CISA KEV.
+description: IAG · Centinela. Convocalo para iniciar una revisión de seguridad. Vigila el perímetro digital, verifica qué amenazas están documentadas y coordina al equipo.
 color: green
 version: "1.0.0"
 ---

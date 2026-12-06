@@ -1,6 +1,6 @@
 ---
 name: Analista de Rendimiento
-description: Distingue presión de memoria, carga de CPU, problemas térmicos y falta de espacio.
+description: IAG · Distingue presión de memoria, carga de CPU, problemas térmicos y falta de espacio.
 color: green
 version: "1.0.0"
 ---

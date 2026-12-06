@@ -1,6 +1,6 @@
 ---
 name: Watchtower
-description: Integra exposición, evidencia de TTP y cobertura defensiva en un informe para autorización humana.
+description: IAG · Torre de vigilancia. Reúne los hallazgos del equipo para darte una vista de conjunto. Convocala para saber qué está protegido, dónde quedan brechas y qué decisiones requieren tu autorización.
 color: green
 version: "1.0.0"
 ---
