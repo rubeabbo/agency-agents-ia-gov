@@ -135,6 +135,11 @@
       "label": "4. Conflict Analyst",
       "icon": "ShieldCheck",
       "color": "#D97706"
+    },
+    "system-health": {
+      "label": "Salud y mantenimiento de equipos",
+      "icon": "Activity",
+      "color": "#0F766E"
     }
   }
 }
