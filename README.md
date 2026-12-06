@@ -1,5 +1,7 @@
 # 🎭 The Agency: AI Specialists Ready to Transform Your Workflow
 
+> **IA-Gov · Ingeniería y calidad** — [Cinco agentes para Codex, perfiles y créditos](examples/third-party/voltagent-codex/README.md) de [VoltAgent y colaboradores](https://github.com/VoltAgent/awesome-codex-subagents) · [MIT, © 2026 VoltAgent](examples/third-party/voltagent-codex/LICENSE.txt).
+
 > **A complete AI agency at your fingertips** - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.
 
 [![GitHub stars](https://img.shields.io/github/stars/msitarzewski/agency-agents?style=social)](https://github.com/msitarzewski/agency-agents)
@@ -111,7 +113,7 @@ See the [Multi-Tool Integrations](#-multi-tool-integrations) section below for f
 ## 🎨 The Agency Roster
 
 > **IA-Gov: política, economía y conflictos:** [catálogo operativo, seis skills con origen y runtimes/conectores](examples/third-party/political-intelligence/README.md), organizado en **1. Economy and Political Agents**, **2. Research Political News and Report**, **3. Geopolitical Trenders**, **4. Conflict Analyst**. Perfiles, software ejecutable y MCP se distinguen expresamente.
-> **Capability-based specialist areas in this fork:** [7 specialist agents, grouped into 4 functional divisions](examples/third-party/README.md): Diseño y Experiencia Digital, Ingeniería de Aplicaciones, Inteligencia de Datos y BI, and Calidad y Validación Digital. Six [optional tool capabilities](examples/third-party/tool-integrations/README.md) (PyModel, Superdesign, Onlook, Streamlit, Superset, Metabase) belong to functional agents, **not** fictitious tool-operator personas. Existing Agency Agents and original IA-Gov profiles remain distinct; origins and licensing stay credited.
+> **Capability-based specialist areas in this fork:** [12 specialist agents, grouped into 4 functional divisions](examples/third-party/README.md): Diseño y Experiencia Digital, Ingeniería de Aplicaciones, Inteligencia de Datos y BI, and Calidad y Validación Digital. Six [optional tool capabilities](examples/third-party/tool-integrations/README.md) (PyModel, Superdesign, Onlook, Streamlit, Superset, Metabase) belong to functional agents, **not** fictitious tool-operator personas. Existing Agency Agents and original IA-Gov profiles remain distinct; origins and licensing stay credited.
 
 
 ### 💻 Engineering Division
