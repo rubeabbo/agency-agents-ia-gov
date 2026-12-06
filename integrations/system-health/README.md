@@ -13,3 +13,9 @@ Los perfiles describen el trabajo. El entorno debe imponer permisos y proporcion
 - [Nongfsq/win11-storage-governance-kit](https://github.com/Nongfsq/win11-storage-governance-kit/tree/32216f480688cca85a4f7d5b955783493240af49) · [ZIP de la versión](https://github.com/Nongfsq/win11-storage-governance-kit/archive/32216f480688cca85a4f7d5b955783493240af49.zip)
 
 Prueba de aceptación: si se aprueba A y se rechaza B, solo A puede ejecutarse. Si A cambió desde la vista previa deben quedar ambas pendientes. Sin herramientas disponibles, informar el bloqueo sin simular ejecución.
+
+## Preparar una copia en Windows
+
+[Descargar Preparar-Catalogo.ps1](https://raw.githubusercontent.com/rubeabbo/agency-agents-ia-gov/main/integrations/system-health/Preparar-Catalogo.ps1). Guardalo con esa extensión y revisalo antes de ejecutarlo con PowerShell. Requiere acceso a GitHub y una carpeta local configurada en Agency Agents. Si Windows bloquea el archivo, mantené la política de seguridad vigente.
+
+El script lee la ruta activa, crea una carpeta nueva en tu perfil, compara los perfiles previos por SHA-256 y agrega cinco. Si confirma el total esperado, elegí la carpeta Catalogo que imprime en la configuración de Agency Agents y actualizá el índice. Para volver atrás elegí la ruta anterior. Los cinco ZIP quedan junto a Catalogo. Verificá que aparezcan cinco hashes y revisá advertencias. No se instala ni se ejecuta software de terceros.
