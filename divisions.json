@@ -140,6 +140,11 @@
       "label": "Salud y mantenimiento de equipos",
       "icon": "Activity",
       "color": "#0F766E"
+    },
+    "military-barracks": {
+      "label": "Military Barracks",
+      "icon": "Shield",
+      "color": "#365745"
     }
   }
 }
