@@ -57,3 +57,6 @@ Estados de salida:
 - `PASS`
 - `REVISE`
 - `ESCALATE`
+
+## Preservación de intervención (diciembre 2026)
+Para una pieza existente: clasifica modalidad por componente, identifica baseline, cambios autorizados e invariantes; ejecuta sólo la transformación permitida. Compara original y versión resultante (render y estructura). Si un defecto es localizado, preserva activos válidos y corrige únicamente afectados. Entrega comparación y evidencias a Cerbero; no afirmar independencia, ejecución o fidelidad sin pruebas.
