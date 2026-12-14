@@ -79,8 +79,8 @@ trap 'rm -rf "$TMP"' EXIT
 # --- roster: every agent file under a registered division --------------------
 divisions_from_json() {
   awk '/"divisions"[[:space:]]*:[[:space:]]*\{/{f=1; next} f' "$REPO_ROOT/divisions.json" \
-    | grep -oE '^[[:space:]]*"[a-z0-9-]+"[[:space:]]*:' \
-    | sed -E 's/[[:space:]]*"([a-z0-9-]+)"[[:space:]]*:/\1/'
+    | grep -oE '"[a-z0-9-]+"[[:space:]]*:[[:space:]]*\{' \
+    | sed -E 's/"([a-z0-9-]+)".*/\1/'
 }
 
 SOURCES="$TMP/sources.tsv"; : > "$SOURCES"
@@ -212,14 +212,23 @@ for slug, (_gf_desc, _gf_name, path) in list(src.items()):
         src_bad.append(f"source {path}: {str(e).splitlines()[0]}")
         src[slug] = (None, _gf_name, path)
 
+# Standard converters deliberately omit the custom IA-Gov division. Hermes
+# consumes the complete catalog; neither group can be used as the other's
+# expected roster. Keep source strict-parsing and the full Hermes count intact.
+standard_src = {slug: item for slug, item in src.items()
+                if not item[2].replace("\\", "/").startswith("ia-gov/")}
+N_STANDARD = len(standard_src)
+
 # --- Layer A: per-tool count + strict-parse + round-trip -----------------------
 def report(tool, bad_parse, bad_trip, label):
     if bad_trip > 3: bad(f"{tool}: ...and {bad_trip-3} more mismatches")
-    if not bad_parse and not bad_trip: ok(f"{tool}: all {N} {label}")
+    if not bad_parse and not bad_trip: ok(f"{tool}: all {len(expected_src)} applicable agents {label}")
 
 for tool in TOOLS:
     pat, fmt = SPEC[tool]
     files = sorted(glob.glob(os.path.join(OUT, tool, pat)))
+    expected_src = src if tool == "hermes" else standard_src
+    expected_count = len(expected_src)
 
     if fmt == "accum":
         # One file for every agent. For each roster agent: "## <name>" exactly
@@ -227,7 +236,7 @@ for tool in TOOLS:
         # with "> "). Counting "## " lines would count body sections too.
         text = open(files[0], encoding="utf-8").read().split("\n") if files else []
         miss = 0
-        for slug, (desc, name, path) in src.items():
+        for slug, (desc, name, path) in expected_src.items():
             if desc is None: continue   # source failed strict parse; reported below
             idx = [i for i, l in enumerate(text) if l.rstrip() == f"## {name}"]
             if len(idx) != 1:
@@ -253,13 +262,13 @@ for tool in TOOLS:
             bad(f"{tool}: agents.json unreadable ({e})")
         continue
 
-    check(len(files) == N, f"{tool}: {len(files)} outputs, roster has {N}")
+    check(len(files) == expected_count, f"{tool}: {len(files)} outputs, applicable roster has {expected_count}")
     if fmt == "plain": continue
 
     bad_parse = bad_trip = 0
     for f in files:
         slug = slug_of(f)
-        if slug not in src:
+        if slug not in expected_src:
             bad(f"{tool}: {os.path.relpath(f, OUT)} has no roster source for slug '{slug}'"); continue
         try:
             text = open(f, encoding="utf-8").read()
@@ -271,7 +280,7 @@ for tool in TOOLS:
             bad_parse += 1; bad(f"{tool}: {os.path.relpath(f, OUT)} does not parse ({type(e).__name__}: {e})"); continue
 
         if fmt in ("yaml-fm", "toml"):
-            got, want = find_desc(data), src[slug][0]
+            got, want = find_desc(data), expected_src[slug][0]
             if want is None: continue   # source failed strict parse; reported below
             if got != want:
                 bad_trip += 1
@@ -386,7 +395,7 @@ for slug, (_d, _n, path) in sorted(src.items()):
 if split_bad:
     if split_bad > 3: bad(f"openclaw: ...and {split_bad-3} more torn fenced blocks")
 else:
-    ok(f"openclaw: all {N} agents keep every source fenced block whole in one output file")
+    ok(f"openclaw: all {N_STANDARD} applicable agents keep every source fenced block whole in one output file")
 
 # --- Layer A (context budget): the Aider index has to stay an index ----------
 # Aider keeps a conventions file in context for the whole session. Inlining the
@@ -403,15 +412,15 @@ if os.path.isfile(aider_index):
             f"every request, so it has to stay an index, not the agents themselves")
     paths = re.findall(r"^Full instructions: (.+)$", text, re.M)
     dangling = sorted({p for p in paths if not os.path.isfile(os.path.join(R, p))})
-    if len(paths) != N:
-        bad(f"aider: CONVENTIONS.md points at {len(paths)} agent files, roster has {N}")
+    if len(paths) != N_STANDARD:
+        bad(f"aider: CONVENTIONS.md points at {len(paths)} agent files, applicable roster has {N_STANDARD}")
     elif dangling:
         for d in dangling[:3]:
             bad(f"aider: CONVENTIONS.md points at a file that does not exist: {d}")
         if len(dangling) > 3:
             bad(f"aider: ...and {len(dangling)-3} more dangling paths")
     elif len(text) <= AIDER_INDEX_CEILING:
-        ok(f"aider: index is {len(text):,} characters and all {N} agent paths resolve")
+        ok(f"aider: index is {len(text):,} characters and all {N_STANDARD} applicable agent paths resolve")
 
 # --- Layer A (app-facing): every SOURCE frontmatter strict-parsed above -------
 for m in src_bad[:5]: bad(m)
