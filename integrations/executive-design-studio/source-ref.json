@@ -2,7 +2,7 @@
   "contract_version": "1.0.0",
   "runtime": {
     "repository": "rubeabbo/IA-GOV",
-    "commit": "c41ac77b3bb7f606179fe3b0c12ff5bd1ea56e04",
+    "commit": "26d500a1dd5050d426162bfb9480f81bc1469f5c",
     "path": "integrations/executive-design-studio",
     "integration_version": "1.2.0",
     "motor_version": "2.1.0"

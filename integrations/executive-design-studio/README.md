@@ -2,7 +2,7 @@
 
 Esta división independiente contiene la entrada `eds` y ocho especialistas con IDs estables. Arquitecto coordina en la sesión principal; Cerbero audita. La marca del estudio no se agrega a documentos de clientes salvo pedido.
 
-El repositorio **agency-agents-ia-gov** es canónico para perfiles, registro de división y conversión. El repositorio [IA-GOV, referencia inmutable](https://github.com/rubeabbo/IA-GOV/tree/c41ac77b3bb7f606179fe3b0c12ff5bd1ea56e04/integrations/executive-design-studio) es canónico para el runtime, motor, memoria privada y contratos de operación. La integración usa **contrato 1.0.0** y fija su dependencia en `source-ref.json`; cada despliegue registra los commits exactos de ambos repositorios en su manifiesto. No se duplican motores ni corpus entre repositorios. Las ramas y PR pendientes no implican incorporación en main.
+El repositorio **agency-agents-ia-gov** es canónico para perfiles, registro de división y conversión. El repositorio [IA-GOV, referencia inmutable](https://github.com/rubeabbo/IA-GOV/tree/26d500a1dd5050d426162bfb9480f81bc1469f5c/integrations/executive-design-studio) es canónico para el runtime, motor, memoria privada y contratos de operación. La integración usa **contrato 1.0.0** y fija su dependencia en `source-ref.json`; cada despliegue registra los commits exactos de ambos repositorios en su manifiesto. No se duplican motores ni corpus entre repositorios. Las ramas y PR pendientes no implican incorporación en main.
 
 ## Instalación local verificable
 
