@@ -14,6 +14,7 @@ on:
       - "application-development/**"
       - "data-intelligence/**"
       - "design/**"
+      - "executive-design-studio/**"
       - "digital-experience/**"
       - "digital-quality/**"
       - "engineering/**"
@@ -55,7 +56,7 @@ jobs:
             ':(glob)economy-political/**/*.md' ':(glob)political-news/**/*.md' ':(glob)geopolitical-trends/**/*.md' ':(glob)conflict-analysis/**/*.md' ':(glob)system-health/**/*.md' ':(glob)military-barracks/**/*.md' ':(glob)ia-gov-inteligencia/**/*.md' \
             ':(glob)academic/**/*.md' ':(glob)application-development/**/*.md' ':(glob)data-intelligence/**/*.md' ':(glob)design/**/*.md' ':(glob)digital-experience/**/*.md' ':(glob)digital-quality/**/*.md' ':(glob)engineering/**/*.md' ':(glob)finance/**/*.md' ':(glob)game-development/**/*.md' ':(glob)gis/**/*.md' ':(glob)healthcare/**/*.md' ':(glob)marketing/**/*.md' ':(glob)paid-media/**/*.md' ':(glob)sales/**/*.md' ':(glob)security/**/*.md' ':(glob)product/**/*.md' \
             ':(glob)project-management/**/*.md' ':(glob)research/**/*.md' ':(glob)testing/**/*.md' ':(glob)support/**/*.md' \
-            ':(glob)spatial-computing/**/*.md' ':(glob)specialized/**/*.md')
+            ':(glob)spatial-computing/**/*.md' ':(glob)specialized/**/*.md' ':(glob)executive-design-studio/**/*.md')
           {
             echo "files<<ENDOFLIST"
             echo "$FILES"

@@ -9,3 +9,5 @@ agents/political-intelligence/** -text
 examples/third-party/political-intelligence/** -text
 scripts/political_intelligence.py text eol=lf
 scripts/test_political_intelligence.py text eol=lf
+scripts/eds-catalog.py text eol=lf
+scripts/tests/test_eds_catalog.py text eol=lf

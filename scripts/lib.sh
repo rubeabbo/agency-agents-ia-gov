@@ -51,10 +51,16 @@ slugify() {
     | sed 's/[^a-z0-9]/-/g; s/--*/-/g; s/^-//; s/-$//'
 }
 
-# agent_slug <file> — slug derived from the file's `name:` frontmatter.
+# agent_slug <file> — optional stable id, otherwise the historical name slug.
 # Single source of truth so convert + install always agree.
 agent_slug() {
-  local name; name="$(get_field name "$1")"
+  local stable name; stable="$(get_field id "$1")"
+  if [[ -n "$stable" ]]; then
+    [[ "$stable" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "ERROR: invalid stable agent id '$stable' in $1" >&2; return 1; }
+    printf '%s\n' "$stable"
+    return
+  fi
+  name="$(get_field name "$1")"
   [[ -n "$name" ]] && slugify "$name"
 }
 

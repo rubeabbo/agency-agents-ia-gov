@@ -73,7 +73,7 @@ TODAY="$(date +%Y-%m-%d)"
 
 AGENT_DIRS=(
   economy-political political-news geopolitical-trends conflict-analysis system-health military-barracks ia-gov-inteligencia
-  academic application-development data-intelligence design digital-experience digital-quality engineering
+  academic application-development data-intelligence design executive-design-studio digital-experience digital-quality engineering
   finance game-development gis healthcare marketing paid-media product project-management
   research sales security spatial-computing specialized support testing
 )
@@ -124,7 +124,7 @@ convert_antigravity() {
 
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
-  slug="agency-$(slugify "$name")"
+  slug="agency-$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   outdir="$OUT_DIR/antigravity/$slug"
@@ -150,7 +150,7 @@ convert_osaurus() {
 
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
-  slug="agency-$(slugify "$name")"
+  slug="agency-$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   # Stage one dir per skill (install.sh copies into ~/.osaurus/skills/<name>/).
@@ -177,7 +177,7 @@ convert_dsh() {
 
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
-  slug="agency-$(slugify "$name")"
+  slug="agency-$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   outdir="$OUT_DIR/dsh/$slug"
@@ -203,12 +203,14 @@ HEREDOC
 
 convert_codex() {
   local file="$1"
-  local name description slug outfile body
+  local name runtime_name description slug outfile body
 
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
-  slug="$(slugify "$name")"
+  slug="$(agent_slug "$file")"
   body="$(get_body "$file")"
+  runtime_name="$(get_field id "$file")"
+  [[ -n "$runtime_name" ]] || runtime_name="$name"
 
   outfile="$OUT_DIR/codex/agents/${slug}.toml"
   mkdir -p "$(dirname "$outfile")"
@@ -217,7 +219,7 @@ convert_codex() {
   # fields only. Use a TOML basic string so control characters in the source
   # body are encoded safely instead of producing invalid TOML.
   cat > "$outfile" <<HEREDOC
-name = "$(toml_escape_string "$name")"
+name = "$(toml_escape_string "$runtime_name")"
 description = "$(toml_escape_string "$description")"
 developer_instructions = "$(toml_escape_string "$body")"
 HEREDOC
@@ -229,7 +231,7 @@ convert_gemini_cli() {
 
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
-  slug="$(slugify "$name")"
+  slug="$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   # Gemini CLI subagent format: .md file in ~/.gemini/agents/
@@ -303,7 +305,7 @@ convert_opencode() {
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
   color="$(resolve_opencode_color "$(get_field "color" "$file")")"
-  slug="$(slugify "$name")"
+  slug="$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   outfile="$OUT_DIR/opencode/agents/${slug}.md"
@@ -328,7 +330,7 @@ convert_cursor() {
 
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
-  slug="$(slugify "$name")"
+  slug="$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   outfile="$OUT_DIR/cursor/rules/${slug}.mdc"
@@ -352,7 +354,7 @@ convert_openclaw() {
 
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
-  slug="$(slugify "$name")"
+  slug="$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   outdir="$OUT_DIR/openclaw/$slug"
@@ -465,7 +467,7 @@ convert_qwen() {
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
   tools="$(get_field "tools" "$file")"
-  slug="$(slugify "$name")"
+  slug="$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   outfile="$OUT_DIR/qwen/agents/${slug}.md"
@@ -500,7 +502,7 @@ convert_zcode() {
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
   tools="$(get_field "tools" "$file")"
-  slug="$(slugify "$name")"
+  slug="$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   outfile="$OUT_DIR/zcode/agents/${slug}.md"
@@ -536,7 +538,7 @@ convert_kimi() {
 
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
-  slug="$(slugify "$name")"
+  slug="$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   outdir="$OUT_DIR/kimi/$slug"
@@ -569,7 +571,7 @@ convert_vibe() {
 
   name="$(get_field "name" "$file")"
   description="$(get_field "description" "$file")"
-  slug="$(slugify "$name")"
+  slug="$(agent_slug "$file")"
   body="$(get_body "$file")"
 
   # Mistral Vibe uses two files per agent:
@@ -713,7 +715,7 @@ check_agent_slug_collisions() {
     [[ -d "$dirpath" ]] || continue
     while IFS= read -r -d '' file; do
       is_agent_file "$file" || continue
-      slug="$(agent_slug "$file")"
+      slug="$(agent_slug "$file")" || return 1
       [[ -n "$slug" ]] || continue
       relative="${file#"$REPO_ROOT"/}"
       for i in "${!seen_slugs[@]}"; do

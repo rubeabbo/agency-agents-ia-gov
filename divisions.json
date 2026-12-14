@@ -150,6 +150,11 @@
       "icon": "Brain",
       "color": "#6744A5",
       "label": "IAG · Intelligence Agents"
+    },
+    "executive-design-studio": {
+      "label": "EXECUTIVE DESIGN STUDIO",
+      "icon": "Layers",
+      "color": "#AE4025"
     }
   }
 }
