@@ -63,10 +63,13 @@ def parse_agent(path: Path, repo_root: Path) -> dict[str, str] | None:
     name = fields.get("name", "").strip()
     if not name:
         return None
+    stable_id = fields.get("id", "").strip()
+    if stable_id and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", stable_id):
+        raise ValueError(f"Invalid stable agent id in {path}")
     rel = path.relative_to(repo_root)
     division = rel.parts[0]
     return {
-        "slug": slugify(name),
+        "slug": stable_id or slugify(name),
         "name": name,
         "description": fields.get("description", "").strip(),
         "division": division,

@@ -21,6 +21,7 @@ AGENT_DIRS=(
   application-development
   data-intelligence
   design
+  executive-design-studio
   digital-experience
   digital-quality
   engineering

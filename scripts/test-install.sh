@@ -90,8 +90,8 @@ count_md() {
 # ---------------------------------------------------------------------------
 divisions_from_json() {
   awk '/"divisions"[[:space:]]*:[[:space:]]*\{/{f=1; next} f' "$REPO_ROOT/divisions.json" \
-    | grep -oE '^[[:space:]]*"[a-z0-9-]+"[[:space:]]*:' \
-    | sed -E 's/[[:space:]]*"([a-z0-9-]+)"[[:space:]]*:/\1/'
+    | grep -oE '"[a-z0-9-]+"[[:space:]]*:[[:space:]]*\{' \
+    | sed -E 's/"([a-z0-9-]+)".*/\1/'
 }
 
 ALL_DIVISIONS=()

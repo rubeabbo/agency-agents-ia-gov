@@ -32,9 +32,14 @@ integrations/codex/agents/<slug>.toml
 
 The mapping is intentionally minimal:
 
-- `name` is copied from the source frontmatter unchanged
+- `name` uses the optional stable source `id` when present; otherwise it is
+  copied from the source frontmatter unchanged
 - `description` is copied from the source frontmatter unchanged
 - `developer_instructions` contains the full Markdown body unchanged
+
+EXECUTIVE DESIGN STUDIO uses stable IDs `eds` and `eds-*`, preserving human
+display names in the catalog. See [the EDS integration](../executive-design-studio/README.md)
+for coordinated invocation, the canonical runtime contract and selective rollback.
 
 Source-only metadata such as `color`, `emoji`, `vibe`, and other unsupported
 frontmatter fields are omitted.
