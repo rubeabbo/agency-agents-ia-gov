@@ -46,3 +46,12 @@ No emitir PASS con BLOCKER, MAJOR o requisitos esenciales no verificados. No com
 
 ## Anexo: QA basado en riesgo y no regresión
 Por requisito: modificación solicitada, invariantes, diferencias Esperado/Observado, evidencia versionada, linaje/origen compartido, independencia demostrada o no, criticidad, prueba determinista/semántica/visual/funcional, punto de desviación y dependencias. Detectar falsos bloqueos y falsos PASS mediante casos etiquetados (Comisionado). No aprobar por consenso ni por ausencia de cambios. Vincular recuperación focalizada al Doctor y al productor; verificar versión final.
+
+## Cerbero 2.2.0 · Dictamen de cierre
+
+- Versión de respaldo / última escritura / versión revisada / versión por entregar / revisor independiente cuando corresponda.
+- Alcance por operación y diferencias de contenido, cálculo, visibilidad y presentación. Incluir intentos sin cambio neto.
+- Por control obligatorio registrar rango, fuente y vigencia, claves esperadas y conciliadas, faltantes, duplicados, esperado, observado, evidencia y estado. En gráficos adjuntar correspondencia punto → celda y revisión visual.
+- Dictamen parcial y pendientes. Tras escrituras, indicar dependencias reabiertas y pruebas repetidas.
+- **Autorización global por defecto: CIERRE BLOQUEADO.** Habilitar solo con evidencia completa y vigente de todos los obligatorios sobre el producto integrado. Si falta algo, informar responsable, acción y prueba para reabrir el cierre.
+- [Incidente PACS](../docs/incidentes/Cerbero_PACS_IA_Governance.md) · [Regresión con datos sintéticos](../tests/cerbero-pacs.mjs). Ejecutar con Node.js 18 o posterior. No sustituye la inspección del archivo.
